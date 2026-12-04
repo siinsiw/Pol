@@ -1,0 +1,44 @@
+name: Build & Attach Release Binaries
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing GitHub release tag to attach builds to (e.g. v3.0.0)"
+        required: true
+        default: "v3.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies & PyInstaller
+        run: |
+          pip install -r pc/requirements.txt pyinstaller
+      - name: Build Windows Pol.exe bundle
+        run: python pc/build_exe.py
+      - name: Build Inno Setup 6 Windows Installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = (Get-Command iscc).Source }
+          & $iscc pc\installer.iss
+          Compress-Archive -Path pc\dist\Pol -DestinationPath dist\Pol-Windows-Portable.zip -CompressionLevel Optimal
+      - name: Upload Windows Installer to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\Pol-Setup-*.exe | Select-Object -First 1
+          gh release upload "$env:TAG" $setup.FullName --clobber

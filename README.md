@@ -106,15 +106,15 @@
 
 ## Quick Start
 
-1. **Install Android app**: Install `dist/Pol.apk` (`~355 KB`) on your Android phone (Android 8.0+ / API 26+).
-2. **Start Windows app**:
-   ```bash
-   pip install -r pc/requirements.txt
-   pythonw pc/pol.pyw
-   ```
-   *(Or build a standalone Windows executable & installer — see Build & Test below.)*
-3. **Pair once**: Open **Pol** on your phone, tap **Scan code**, and point your camera at the QR code on Windows.
-4. **Grant permissions** *(Android 13+ note)*:
+1. **Download binaries from [GitHub Releases](https://github.com/siinsiw/Pol/releases/latest)**:
+   - **Android (`Pol.apk`, ~355 KB)**: Install on any Android 8.0+ phone (zero Google Play Services).
+   - **Windows (`Pol-Windows-3.0.0-Portable.zip` or `Pol-Setup-3.0.0.exe`)**: Unzip and run `Pol.exe`, or run from source:
+     ```bash
+     pip install -r pc/requirements.txt
+     pythonw pc/pol.pyw
+     ```
+2. **Pair once**: Open **Pol** on your phone, tap **Scan code**, and point your camera at the QR code on Windows.
+3. **Grant permissions** *(Android 13+ note)*:
    - For sideloaded APKs, Android 13+ requires allowing restricted settings once before enabling **Notification Access** or **Pol Remote Control (Accessibility)**:
    - Open **Settings → Apps → Pol → ⋮ (top right) → Allow restricted settings** *(or tap **Open App info** right inside Pol)*, then enable **App notifications** and **Remote touch & keyboard control**.
 

@@ -1,25 +1,36 @@
 # PyInstaller spec for building standalone Windows Pol.exe
 # Usage: pyinstaller pc/pol.spec
 
-from PyInstaller.utils.hooks import collect_submodules
+from PyInstaller.utils.hooks import collect_all, collect_submodules
 
 block_cipher = None
+
+wv_datas, wv_bins, wv_hidden = collect_all("webview")
+clr_datas, clr_bins, clr_hidden = collect_all("clr_loader")
 
 hidden = (
     collect_submodules("windows_toasts")
     + collect_submodules("winrt")
-    + ["pystray._win32", "webview.platforms.edgechromium", "clr_loader", "pythonnet"]
+    + wv_hidden
+    + clr_hidden
+    + [
+        "pystray._win32",
+        "webview.platforms.edgechromium",
+        "pythonnet",
+        "PIL.ImageGrab",
+        "pol.bank",
+    ]
 )
 
 a = Analysis(
     ["pol.pyw"],
     pathex=["."],
-    binaries=[],
+    binaries=wv_bins + clr_bins,
     datas=[
         ("pol/ui", "pol/ui"),
         ("pol/pol-glass.ico", "pol"),
         ("pol/pol.ico", "pol"),
-    ],
+    ] + wv_datas + clr_datas,
     hiddenimports=hidden,
     hookspath=[],
     hooksconfig={},
@@ -45,7 +56,7 @@ exe = EXE(
     upx=False,
     console=False,
     disable_windowed_traceback=False,
-    icon="pol/pol.ico",
+    icon="pol/pol-glass.ico",
 )
 
 coll = COLLECT(

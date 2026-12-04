@@ -1,8 +1,8 @@
-; Inno Setup 6 installer script for Pol 2.0 (Windows)
+; Inno Setup 6 installer script for Pol 3.0 (Windows)
 ; Build after running: python pc/build_exe.py
 
 #define MyAppName "Pol"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "3.0.0"
 #define MyAppExeName "Pol.exe"
 #define MyAppAUMID "Pol.PhoneBridge"
 
@@ -15,7 +15,7 @@ DefaultGroupName={#MyAppName}
 PrivilegesRequired=lowest
 OutputDir=..\dist
 OutputBaseFilename=Pol-Setup-{#MyAppVersion}
-SetupIconFile=pol\pol.ico
+SetupIconFile=pol\pol-glass.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/ultra64
 SolidCompression=yes
