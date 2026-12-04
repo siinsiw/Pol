@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pol</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="booting">
+
+<!-- Floating Liquid Crimson incoming call capsule -->
+<div id="call" class="lg-pill lg-lit lg-red" hidden>
+  <span class="call-orb"></span>
+  <span class="call-label" data-i18n="incoming_call">Incoming call</span>
+  <strong id="call-who" dir="auto"></strong>
+  <div class="call-actions">
+    <button id="call-quick-sms" class="lg-btn sm" data-i18n="decline_sms">Decline &amp; SMS</button>
+    <button id="call-reject" class="lg-btn sm lg-lit lg-red" data-i18n="decline">Decline</button>
+  </div>
+</div>
+
+<!-- Snooze floating glass pill -->
+<div id="snooze-bar" class="lg-pill" hidden>
+  <svg class="ic-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span data-i18n="snoozed_banner">Notifications are snoozed on this computer.</span>
+  <button id="snooze-off" class="lg-btn sm lg-lit lg-red" data-i18n="resume">Resume</button>
+</div>
+
+<!-- Global drag-and-drop liquid glass overlay -->
+<div id="drop-overlay" hidden>
+  <div class="drop-card lg-surface lg-lit lg-amber">
+    <div class="drop-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    </div>
+    <div class="drop-title" data-i18n="drop_title">Drop files to send to your phone</div>
+    <div class="drop-sub" id="drop-sub"></div>
+  </div>
+</div>
+
+<!-- Pairing Showcase Stage -->
+<section id="pair" hidden>
+  <div class="pair-shell lg-tray">
+    <div class="pair-text">
+      <div class="pair-head-row">
+        <div class="brand-lockup">
+          <span class="brand-gem">
+            <svg viewBox="0 0 120 120"><defs><radialGradient id="gd_p" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#A8D4FF"/><stop offset="50%" stop-color="#2D7DFF"/><stop offset="100%" stop-color="#0E44B8"/></radialGradient></defs><path d="M34 87 V33 H61 A19.5 19.5 0 0 1 61 72 H47" fill="none" stroke="#151820" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="81" r="9.8" fill="url(#gd_p)"/></svg>
+          </span>
+          <span class="brand-word">Pol<i>.</i></span>
+        </div>
+        <button class="lg-icon-pill theme-toggle" id="pair-theme" title="Toggle Light / Dark">☾</button>
+      </div>
+      <h1 data-i18n="pair_title">Connect your phone to this computer</h1>
+      <p data-i18n="pair_desc">Open Pol on your phone, tap <b>Scan code</b> and point the camera at this square.</p>
+      <p class="quiet" data-i18n="pair_quiet">Both devices need to be on the same Wi-Fi. No account, no cloud, end-to-end encrypted with forward secrecy.</p>
+      <dl class="pair-meta lg-card">
+        <dt data-i18n="this_pc">This computer</dt><dd id="pair-pc"></dd>
+        <dt data-i18n="net_addr">Network address</dt><dd id="pair-ip"></dd>
+      </dl>
+      <div id="pair-wait" class="waiting lg-pill lg-lit lg-blue"><i class="pulse"></i><span data-i18n="pair_wait">Waiting for your phone…</span></div>
+      <div id="pair-error" class="error lg-pill lg-lit lg-red" hidden><span data-i18n="pair_err">This computer isn't on any network. Turn on Wi-Fi.</span> <button class="link" id="pair-retry" data-i18n="try_again">Try again</button></div>
+      <div id="pair-cancel-wrap" hidden><button class="lg-btn" id="pair-cancel" data-i18n="back">Back</button></div>
+    </div>
+    <div class="pair-code">
+      <div class="qr-frame lg-card">
+        <div id="qr" aria-label="Pairing code"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Sculpted Liquid Glass Shell -->
+<div id="shell" hidden>
+  <aside class="side">
+    <!-- Brand + Quick Controls Header -->
+    <div class="side-top">
+      <div class="brand-lockup">
+        <span class="brand-gem sm">
+          <svg viewBox="0 0 120 120"><defs><radialGradient id="gd_s" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#A8D4FF"/><stop offset="50%" stop-color="#2D7DFF"/><stop offset="100%" stop-color="#0E44B8"/></radialGradient></defs><path d="M34 87 V33 H61 A19.5 19.5 0 0 1 61 72 H47" fill="none" stroke="#151820" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="81" r="9.8" fill="url(#gd_s)"/></svg>
+        </span>
+        <span class="brand-word sm">Pol<i>.</i></span>
+      </div>
+      <div class="side-quick-btns">
+        <button id="quick-clip" class="lg-icon-pill" title="Send PC clipboard to phone (Ctrl+Alt+V)" data-i18n-title="send_clip_tip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <button id="theme-toggle" class="lg-icon-pill theme-toggle" title="Switch Light / Dark glass">☾</button>
+      </div>
+    </div>
+
+    <!-- Luminous Amber OTP Liquid Capsule -->
+    <button id="otp-pill" class="otp-pill lg-pill lg-lit lg-amber" hidden>
+      <span class="otp-pill-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </span>
+      <span class="otp-pill-lbl" data-i18n="last_code">Last code</span>
+      <span id="otp-pill-btn" class="otp-pill-code"></span>
+    </button>
+
+    <!-- Signature Recessed Liquid Pill Navigation Deck -->
+    <nav class="nav-deck lg-tray">
+      <button class="nav-pill lg-pill" data-go="sms" data-tone="blue">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h3l3.2 2.4a1.2 1.2 0 0 0 1.6 0L15 20h5a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3z"/></svg></span>
+        <span class="nav-lbl" data-i18n="nav_sms">Messages</span>
+        <span class="nav-tail"><span class="count" id="count-sms"></span><span class="dots">•••</span></span>
+      </button>
+
+      <button class="nav-pill lg-pill" data-go="bank" data-tone="green">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h18v2H3v-2zm1 3h2v6H4v-6zm5 0h2v6H9v-6zm4 0h2v6h-2v-6zm5 0h2v6h-2v-6zM2 20h20v2H2v-2zM12 2L2 7v2h20V7L12 2z"/></svg></span>
+        <span class="nav-lbl" data-i18n="nav_bank">Bank</span>
+        <span class="nav-tail"><span class="dots">•••</span></span>
+      </button>
+
+      <button class="nav-pill lg-pill" data-go="notifs" data-tone="red">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9zm-4.27 13a2 2 0 0 1-3.46 0"/></svg></span>
+        <span class="nav-lbl" data-i18n="nav_notifs">Notifications</span>
+        <span class="nav-tail"><span class="count" id="count-notifs"></span><span class="dots">•••</span></span>
+      </button>
+
+      <button class="nav-pill lg-pill" data-go="calls" data-tone="green">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span class="nav-lbl" data-i18n="nav_calls">Calls</span>
+        <span class="nav-tail"><span class="dots">•••</span></span>
+      </button>
+
+      <button class="nav-pill lg-pill" data-go="photos" data-tone="violet">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3zM8.5 10.5A2 2 0 1 1 10.5 8.5a2 2 0 0 1-2 2zM5 18l4.5-5.5 3 3.5 2.5-3L19 18z"/></svg></span>
+        <span class="nav-lbl" data-i18n="nav_photos">Photos</span>
+        <span class="nav-tail"><span class="dots">•••</span></span>
+      </button>
+
+      <button class="nav-pill lg-pill" data-go="mirror" data-tone="blue">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg></span>
+        <span class="nav-lbl" data-i18n="nav_mirror">Mirror &amp; Ctrl</span>
+        <span class="nav-tail"><span class="dots">•••</span></span>
+      </button>
+
+      <button class="nav-pill lg-pill" data-go="files" data-tone="amber">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V9l-7-7zm-1 7V3.5L18.5 9H13z"/></svg></span>
+        <span class="nav-lbl" data-i18n="nav_files">Files &amp; Clip</span>
+        <span class="nav-tail"><span class="count" id="count-files"></span><span class="dots">•••</span></span>
+      </button>
+
+      <button class="nav-pill lg-pill" data-go="settings" data-tone="silver">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5zm7.43-2.53a7.8 7.8 0 0 0 .07-1 7.8 7.8 0 0 0-.07-1l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.4 7.4 0 0 0-1.69-.98l-.38-2.65A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.5.42l-.38 2.65a7.4 7.4 0 0 0-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65a7.8 7.8 0 0 0-.07 1 7.8 7.8 0 0 0 .07 1L2.46 14.6a.5.5 0 0 0-.12.64l2 3.46a.5.5 0 0 0 .61.22l2.49-1a7.4 7.4 0 0 0 1.69.98l.38 2.65A.5.5 0 0 0 10 22h4a.5.5 0 0 0 .5-.42l.38-2.65a7.4 7.4 0 0 0 1.69-.98l2.49 1a.5.5 0 0 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64z"/></svg></span>
+        <span class="nav-lbl" data-i18n="nav_settings">Settings</span>
+        <span class="nav-tail"><span class="dots">•••</span></span>
+      </button>
+    </nav>
+
+    <!-- Now Playing Glass Pod -->
+    <div id="media-card" class="media-card lg-card" hidden>
+      <div class="media-top">
+        <span class="media-eq"><i></i><i></i><i></i></span>
+        <div class="media-meta">
+          <div class="media-title" id="media-title" dir="auto"></div>
+          <div class="media-artist" id="media-artist" dir="auto"></div>
+        </div>
+      </div>
+      <div class="media-ctrls">
+        <button class="lg-mini-btn" data-media="prev" title="Previous">⏮</button>
+        <button class="lg-mini-btn lg-lit lg-violet" data-media="play_pause" id="media-play" title="Play / Pause">⏯</button>
+        <button class="lg-mini-btn" data-media="next" title="Next">⏭</button>
+        <button class="lg-mini-btn" data-media="vol_down" title="Volume down">−</button>
+        <button class="lg-mini-btn" data-media="vol_up" title="Volume up">+</button>
+      </div>
+    </div>
+
+    <!-- Phone Status Glass Pod -->
+    <div class="device lg-card">
+      <div class="device-head">
+        <i class="dot" id="dev-dot"></i>
+        <div class="device-name" id="dev-name" dir="auto"></div>
+        <span class="badge" id="dev-transport" hidden></span>
+      </div>
+      <div class="device-line"><span id="dev-line"></span></div>
+      <div class="batt-track" id="dev-batt-wrap" hidden><i id="dev-batt-bar"></i></div>
+      <div class="device-sub" id="dev-sub" hidden></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- SMS: Recessed Thread Tray + Sculpted Chat Glass Surface -->
+    <section id="view-sms" class="view two-pane">
+      <div class="list-pane lg-tray">
+        <header class="pane-head">
+          <div class="search-pill lg-input-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="search" type="search" placeholder="Search messages (Ctrl+K)" autocomplete="off" dir="auto">
+          </div>
+          <button id="new-sms" class="lg-btn lg-lit lg-blue" data-i18n="new_sms">New</button>
+        </header>
+        <div class="sms-cats" id="sms-cats">
+          <button class="cat-pill on" data-cat="all" data-i18n="cat_all">All</button>
+          <button class="cat-pill" data-cat="personal" data-i18n="cat_personal">Personal</button>
+          <button class="cat-pill" data-cat="bank" data-i18n="cat_bank">Bank &amp; OTP</button>
+          <button class="cat-pill" data-cat="ads" data-i18n="cat_ads">Ads</button>
+        </div>
+        <p id="sms-perm" class="notice lg-card" hidden data-i18n="sms_perm">Pol on your phone isn't allowed to read/send SMS. Open Pol on the phone and allow it.</p>
+        <div id="threads" class="threads"></div>
+      </div>
+      <div class="thread-pane lg-surface" id="thread"></div>
+    </section>
+
+    <!-- Local Offline Bank SMS Dashboard (100% RAM-only) -->
+    <section id="view-bank" class="view lg-surface" hidden>
+      <header class="page-head">
+        <div>
+          <h2 data-i18n="bank_title">Bank Dashboard</h2>
+          <div class="quiet" style="font-size:12px" data-i18n="bank_sub">100% local &amp; RAM-only · parsed directly from your phone's banking SMS</div>
+        </div>
+        <div class="head-acts">
+          <button id="refresh-bank" class="lg-btn lg-lit lg-green" data-i18n="refresh">Refresh</button>
+        </div>
+      </header>
+      <div id="bank-body" class="bank-body"></div>
+    </section>
+
+    <!-- Notifications -->
+    <section id="view-notifs" class="view lg-surface" hidden>
+      <header class="page-head">
+        <h2 data-i18n="notifs_title">Phone notifications</h2>
+        <div class="head-acts">
+          <button id="toggle-snooze" class="lg-btn" data-i18n="snooze_1h">Snooze 1h</button>
+          <button id="clear-notifs" class="lg-btn" data-i18n="dismiss_all">Dismiss all</button>
+        </div>
+      </header>
+      <p id="notif-perm" class="notice lg-card" hidden data-i18n="notif_perm">Notification access is off on the phone. Turn on <b>App notifications</b> in Pol on your phone.</p>
+      <div id="notifs" class="notifs"></div>
+    </section>
+
+    <!-- Calls -->
+    <section id="view-calls" class="view lg-surface" hidden>
+      <header class="page-head">
+        <h2 data-i18n="calls_title">Recent calls</h2>
+        <div class="head-acts">
+          <div class="lg-input-pill compact">
+            <input id="dial-input" inputmode="tel" placeholder="Number to dial…" dir="auto">
+          </div>
+          <button id="dial-btn" class="lg-btn lg-lit lg-green" data-i18n="call_btn">Call on phone</button>
+          <button id="refresh-calls" class="lg-btn" data-i18n="refresh">Refresh</button>
+        </div>
+      </header>
+      <p id="calls-perm" class="notice lg-card" hidden data-i18n="calls_perm">Call log access is off on the phone. Allow <b>Calls</b> in Pol on your phone.</p>
+      <div id="calls-list" class="calls-list"></div>
+    </section>
+
+    <!-- Recent Photos + Continuity Camera + Auto-Sync -->
+    <section id="view-photos" class="view lg-surface" hidden>
+      <header class="page-head">
+        <h2 data-i18n="photos_title">Recent phone photos</h2>
+        <div class="head-acts">
+          <button id="cam-capture" class="lg-btn lg-lit lg-violet" data-i18n="cam_capture">Capture from camera</button>
+          <button id="open-sync-dir" class="lg-btn" data-i18n="sync_folder">Sync folder</button>
+          <button id="toggle-auto-sync" class="lg-btn" data-i18n="auto_sync_off">Auto-sync: Off</button>
+          <button id="refresh-photos" class="lg-btn" data-i18n="refresh">Refresh</button>
+        </div>
+      </header>
+      <p id="photos-perm" class="notice lg-card" hidden data-i18n="photos_perm">Photo access is off on the phone. Allow <b>Recent photos</b> in Pol on your phone.</p>
+      <div id="cam-banner" class="cam-banner lg-tray" hidden></div>
+      <div id="photos-grid" class="photos-grid"></div>
+    </section>
+
+    <!-- Live Screen Mirror + Interactive Remote Control + Phone Controls + Shared Scratchpad -->
+    <section id="view-mirror" class="view lg-surface" hidden>
+      <header class="page-head">
+        <h2 data-i18n="mirror_title">Screen Mirror &amp; Phone Controls</h2>
+        <div class="head-acts">
+          <button id="cam-capture-2" class="lg-btn lg-lit lg-violet" data-i18n="cam_capture">Capture from camera</button>
+          <button id="scrcpy-btn" class="lg-btn lg-lit lg-green" hidden data-i18n="launch_scrcpy">Launch scrcpy</button>
+          <button id="mirror-toggle" class="lg-btn lg-lit lg-blue" data-i18n="mirror_start">Start Wi-Fi mirror</button>
+        </div>
+      </header>
+      <div id="ctrl-perm" class="notice lg-card ctrl-perm-row" hidden>
+        <span data-i18n="ctrl_perm_hint">To click, swipe and type on the mirror, turn on <b>Pol Remote Control</b> in your phone's Accessibility settings.</span>
+        <button id="open-a11y" class="lg-btn sm lg-lit lg-amber" data-i18n="open_a11y_btn">Open Accessibility on phone</button>
+      </div>
+      <div class="mirror-layout">
+        <div class="mirror-phone-col">
+          <div id="mirror-stage" class="mirror-stage lg-tray" tabindex="0">
+            <div id="mirror-empty" class="mirror-empty">
+              <div class="mirror-empty-ic">📱</div>
+              <strong data-i18n="mirror_ready">Live encrypted Wi-Fi mirror</strong>
+              <span class="quiet" data-i18n="mirror_hint">Click Start Wi-Fi mirror and tap "Start now" on your phone. Zero cable, zero cloud.</span>
+            </div>
+            <div id="mirror-canvas" class="mirror-canvas" hidden>
+              <img id="mirror-img" class="mirror-img" draggable="false" alt="Phone screen">
+              <div id="touch-layer" class="touch-layer"></div>
+            </div>
+          </div>
+
+          <div class="mirror-nav lg-tray">
+            <button class="lg-btn sm nav-act-btn" data-nav="back" title="Back (Right-click / Esc)">◁</button>
+            <button class="lg-btn sm nav-act-btn" data-nav="home" title="Home (Middle-click)">○</button>
+            <button class="lg-btn sm nav-act-btn" data-nav="recents" title="Recent apps">▢</button>
+            <button class="lg-btn sm nav-act-btn" data-nav="notifs" title="Notifications shade">▾</button>
+            <button class="lg-btn sm nav-act-btn" data-nav="screenshot" title="Screenshot">📷</button>
+            <button class="lg-btn sm nav-act-btn" data-nav="lock" title="Lock screen">🔒</button>
+          </div>
+
+          <div class="mirror-kbd lg-tray">
+            <div class="lg-input-pill grow compact">
+              <input id="mirror-kbd-input" type="text" dir="auto" autocomplete="off" placeholder="Type on phone (Persian / English) &amp; Enter…">
+            </div>
+            <button id="mirror-kbd-send" class="lg-btn sm lg-lit lg-blue" data-i18n="send">Send</button>
+            <button class="lg-btn sm" data-ctrl-key="backspace" title="Backspace">⌫</button>
+            <button class="lg-btn sm" data-ctrl-key="enter" title="IME Enter / Submit">↵</button>
+          </div>
+          <div class="mirror-tip quiet" data-i18n="mirror_ctrl_tip">Click = Tap · Hold = Long press · Drag = Swipe · Wheel = Scroll · Right-click = Back</div>
+        </div>
+
+        <div class="ctrl-column">
+          <!-- Phone Audio & Ringer Quick Controls -->
+          <div class="ctrl-card lg-tray">
+            <div class="ctrl-head" data-i18n="ringer_mode">Ringer mode</div>
+            <div class="ringer-pills">
+              <button class="lg-btn sm ringer-btn" data-ringer="normal" data-i18n="ring_normal">Ring</button>
+              <button class="lg-btn sm ringer-btn" data-ringer="vibrate" data-i18n="ring_vibrate">Vibrate</button>
+              <button class="lg-btn sm ringer-btn" data-ringer="silent" data-i18n="ring_silent">Silent</button>
+            </div>
+            <div class="vol-row">
+              <div class="vol-lbl"><span data-i18n="vol_media">Media volume</span><b id="vol-media-val">0%</b></div>
+              <input id="vol-media" type="range" min="0" max="15" value="8">
+            </div>
+            <div class="vol-row">
+              <div class="vol-lbl"><span data-i18n="vol_ring">Ring volume</span><b id="vol-ring-val">0%</b></div>
+              <input id="vol-ring" type="range" min="0" max="7" value="4">
+            </div>
+          </div>
+
+          <!-- Two-Way Shared Scratchpad -->
+          <div class="ctrl-card lg-tray scratch-card">
+            <div class="scratch-head">
+              <span class="ctrl-head" data-i18n="scratchpad_title">Shared Scratchpad</span>
+              <button id="scratch-copy" class="lg-btn sm" data-i18n="copy_btn">Copy</button>
+            </div>
+            <textarea id="scratchpad" dir="auto" placeholder="Quick note synced live between your PC and phone…"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Files & Clipboard -->
+    <section id="view-files" class="view lg-surface" hidden>
+      <header class="page-head">
+        <h2 data-i18n="files_title">Files &amp; Clipboard</h2>
+        <div class="head-acts">
+          <button id="open-downloads" class="lg-btn" data-i18n="open_folder">Open Downloads</button>
+          <button id="pick-files" class="lg-btn lg-lit lg-amber" data-i18n="send_files">Send files to phone</button>
+        </div>
+      </header>
+      <div class="files-body">
+        <div class="clip-box lg-tray">
+          <div class="clip-box-head">
+            <strong data-i18n="clip_bridge">Clipboard, Screenshots &amp; Links</strong>
+            <span class="quiet" data-i18n="clip_hint">Send text, copied screenshots (Win+Shift+S), or open a URL directly on your phone (Ctrl+Alt+V).</span>
+          </div>
+          <div class="clip-row">
+            <div class="lg-input-pill grow">
+              <input id="clip-input" type="text" dir="auto" placeholder="Paste text or https:// link to send to phone…">
+            </div>
+            <button id="clip-send-input" class="lg-btn lg-lit lg-amber" data-i18n="send">Send</button>
+            <button id="clip-open-url" class="lg-btn" data-i18n="open_on_phone">Open URL</button>
+            <button id="clip-send-pc" class="lg-btn" data-i18n="send_pc_clip">Send PC clipboard</button>
+            <button id="clip-send-img" class="lg-btn lg-lit lg-blue" data-i18n="send_pc_img">Send PC screenshot</button>
+          </div>
+        </div>
+        <h3 class="sub-head" data-i18n="transfers_head">Transfers (or drag &amp; drop files anywhere in this window)</h3>
+        <div id="transfers-list" class="transfers-list"></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="view lg-surface" hidden>
+      <header class="page-head"><h2 data-i18n="settings_title">Settings</h2></header>
+      <div class="settings" id="settings"></div>
+    </section>
+  </main>
+</div>
+
+<div id="flash" class="lg-pill" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

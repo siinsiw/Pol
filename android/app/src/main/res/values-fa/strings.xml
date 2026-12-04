@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">پُل</string>
+    <string name="your_computer">رایانه شما</string>
+    <string name="channel_status">وضعیت اتصال</string>
+    <string name="channel_files">فایل‌های دریافتی</string>
+    <string name="channel_mirror">نمایش زنده صفحه</string>
+    <string name="clip_img_saved_title">تصویر از کلیپ‌بورد کامپیوتر</string>
+    <string name="share_short">اشتراک</string>
+    <string name="cam_sending">در حال ارسال عکس به کامپیوتر…</string>
+    <string name="mirror_active_title">نمایش زنده صفحه روی کامپیوتر</string>
+    <string name="mirror_active_text">تصویر صفحه با رمزنگاری سرتاسری در حال ارسال به PC است.</string>
+    <string name="mirror_stop">توقف</string>
+    <string name="opt_auto_sync">همگام‌سازی خودکار عکس‌های جدید</string>
+    <string name="opt_auto_sync_hint">ذخیره خودکار عکس‌ها و اسکرین‌شات‌های جدید در Pictures/Pol Sync کامپیوتر</string>
+    <string name="opt_scratchpad">یادداشت مشترک (Scratchpad)</string>
+    <string name="opt_scratchpad_empty">خالی است — برای نوشتن یادداشت مشترک با کامپیوتر لمس کنید</string>
+    <string name="status_connected">متصل به %1$s</string>
+    <string name="status_searching">در جست‌وجوی %1$s</string>
+
+    <string name="head_unpaired">هنوز متصل نشده</string>
+    <string name="head_connected">متصل به %1$s</string>
+    <string name="head_searching">در جست‌وجوی %1$s…</string>
+    <string name="sub_unpaired">پُل را روی کامپیوتر باز کنید و کد QR را یک بار اسکن کنید.</string>
+    <string name="sub_connected">پیامک‌ها، اعلان‌ها، کلیپ‌بورد و فایل‌ها با کامپیوتر همگام هستند.</string>
+    <string name="sub_searching">روی یک وای‌فای، کابل USB یا شبکه VPN به‌طور خودکار وصل می‌شود.</string>
+    <string name="scan">اسکن کد QR</string>
+    <string name="scan_prompt">دوربین را به سمت کد روی نمایشگر کامپیوتر بگیرید</string>
+    <string name="bad_code">این کد متعلق به پُل نیست.</string>
+    <string name="camera_needed">برای اسکن کد نیاز به دسترسی دوربین است.</string>
+    <string name="scan_failed">دوربین باز نشد.</string>
+    <string name="crash_title">پُل دفعه قبل ناگهانی بسته شد</string>
+    <string name="crash_hint">جزئیات خطا را کپی کنید تا برطرف شود.</string>
+    <string name="crash_copy">کپی جزئیات</string>
+    <string name="crash_copied">کپی شد</string>
+    <string name="crash_dismiss">بستن</string>
+
+    <string name="confirm_pair_title">اتصال به کامپیوتر؟</string>
+    <string name="confirm_pair_msg">اجازه می‌دهید «%1$s» (%2$s) به پیامک‌ها و اعلان‌های گوشی دسترسی داشته باشد؟ فقط اگر خودتان پُل را روی این کامپیوتر باز کرده‌اید تأیید کنید.</string>
+    <string name="confirm_pair_yes">تأیید و اتصال</string>
+    <string name="confirm_unpair_msg">اتصال با «%1$s» قطع شود؟ برای اتصال مجدد باید کد QR را دوباره اسکن کنید.</string>
+    <string name="unpair">لغو اتصال از این کامپیوتر</string>
+    <string name="unpair_short">لغو اتصال</string>
+
+    <string name="action_send_clip">ارسال کلیپ‌بورد</string>
+    <string name="action_send_file">ارسال فایل</string>
+    <string name="action_reconnect">تلاش مجدد</string>
+    <string name="tile_clip_label">ارسال به PC</string>
+    <string name="share_label">ارسال به کامپیوتر (پُل)</string>
+    <string name="share_not_connected">به کامپیوتر متصل نیستید</string>
+    <string name="share_sending_one">در حال ارسال فایل به کامپیوتر…</string>
+    <string name="share_sending_many">در حال ارسال %1$d فایل به کامپیوتر…</string>
+    <string name="file_saved_title">از کامپیوتر ذخیره شد</string>
+    <string name="clip_sent">کلیپ‌بورد به کامپیوتر ارسال شد</string>
+    <string name="clip_received">کلیپ‌بورد از کامپیوتر به‌روز شد</string>
+    <string name="clip_empty">کلیپ‌بورد خالی است</string>
+
+    <string name="section_access">دسترسی‌های کامپیوتر</string>
+    <string name="section_options">اتصال و حریم خصوصی</string>
+    <string name="section_computers">کامپیوترهای متصل‌شده</string>
+    <string name="on">فعال</string>
+    <string name="off">خاموش</string>
+    <string name="allow">اجازه دادن</string>
+    <string name="edit">ویرایش</string>
+    <string name="switch_pc">انتخاب</string>
+    <string name="add_computer">افزودن کامپیوتر دیگر</string>
+    <string name="connected_badge">متصل</string>
+    <string name="active_badge">فعال (در جست‌وجو…)</string>
+
+    <string name="perm_sms">پیامک‌ها</string>
+    <string name="perm_sms_hint">خواندن، دریافت و ارسال پیامک از کامپیوتر</string>
+    <string name="perm_contacts">مخاطبین</string>
+    <string name="perm_contacts_hint">نمایش نام مخاطبین و جست‌وجوی سریع در پیام جدید</string>
+    <string name="perm_calls">تماس‌ها</string>
+    <string name="perm_calls_hint">نمایش تماس ورودی، تاریخچه و رد تماس از کامپیوتر</string>
+    <string name="perm_photos">عکس‌های اخیر</string>
+    <string name="perm_photos_hint">مشاهده و کپی سریع عکس‌ها و اسکرین‌شات‌ها روی کامپیوتر</string>
+    <string name="perm_notif">اعلان‌ها و کنترل مدیا</string>
+    <string name="perm_notif_hint">نمایش و پاسخ اعلان‌های اپ‌ها و کنترل پخش موزیک</string>
+    <string name="perm_control">کنترل لمسی و کیبورد از کامپیوتر</string>
+    <string name="perm_control_hint">کلیک، اسکرول، بازگشت/خانه و تایپ مستقیم روی گوشی از صفحه کامپیوتر</string>
+    <string name="accessibility_label">کنترل از راه دور پُل</string>
+    <string name="accessibility_desc">به کامپیوتر متصل‌شده در پُل اجازه می‌دهد از طریق شبکه محلی رمزنگاری‌شده روی گوشی لمس، اسکرول، دکمه‌های بازگشت/خانه و تایپ انجام دهد. کاملاً آفلاین و بدون کلود.</string>
+    <string name="perm_battery">اجرا در پس‌زمینه</string>
+    <string name="perm_battery_hint">حفظ اتصال هنگام خاموش بودن صفحه</string>
+    <string name="perm_status">اعلان وضعیت اتصال</string>
+    <string name="perm_status_hint">نوار آرام وضعیت با دکمه ارسال سریع کلیپ‌بورد</string>
+    <string name="restricted_hint">اگر اندروید پیام Restricted setting داد: وارد App info شوید، سه نقطه بالا را بزنید، Allow restricted settings را انتخاب کنید و دوباره دکمه اجازه دادن را بزنید.</string>
+    <string name="app_info">باز کردن App info</string>
+
+    <string name="opt_privacy">توقف موقت (حریم خصوصی)</string>
+    <string name="opt_privacy_hint">توقف ارسال پیامک، تماس و اعلان‌ها به کامپیوتر</string>
+    <string name="opt_vpn">حالت VPN / شبکه راه دور</string>
+    <string name="opt_vpn_hint">اجازه اتصال از طریق Tailscale، WireGuard یا اینترنت همراه</string>
+    <string name="manual_host_title">آدرس دستی کامپیوتر</string>
+    <string name="manual_host_hint">آدرس IP ثابت یا Tailscale کامپیوتر (برای جست‌وجوی خودکار خالی بگذارید).</string>
+    <string name="manual_host_none">خودکار (وای‌فای محلی / USB)</string>
+</resources>

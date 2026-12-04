@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pol</string>
+    <string name="your_computer">your computer</string>
+    <string name="channel_status">Connection status</string>
+    <string name="channel_files">Received files</string>
+    <string name="channel_mirror">Screen mirror</string>
+    <string name="clip_img_saved_title">Image from PC clipboard</string>
+    <string name="share_short">Share</string>
+    <string name="cam_sending">Sending photo to PC…</string>
+    <string name="mirror_active_title">Mirroring screen to PC</string>
+    <string name="mirror_active_text">Your phone screen is being streamed over encrypted Wi-Fi.</string>
+    <string name="mirror_stop">Stop</string>
+    <string name="opt_auto_sync">Auto-sync new photos</string>
+    <string name="opt_auto_sync_hint">Silently save new photos &amp; screenshots to PC Pictures/Pol Sync</string>
+    <string name="opt_scratchpad">Shared scratchpad</string>
+    <string name="opt_scratchpad_empty">Empty — tap to write a note synced with your PC</string>
+    <string name="status_connected">Connected to %1$s</string>
+    <string name="status_searching">Looking for %1$s</string>
+
+    <string name="head_unpaired">Not paired yet</string>
+    <string name="head_connected">Connected to %1$s</string>
+    <string name="head_searching">Looking for %1$s…</string>
+    <string name="sub_unpaired">Open Pol on your computer. It shows a code. Scan it once and the two stay paired.</string>
+    <string name="sub_connected">Messages, notifications, clipboard and files now bridge with your computer.</string>
+    <string name="sub_searching">Connects automatically on the same Wi-Fi, over USB, or via your VPN address.</string>
+    <string name="scan">Scan code</string>
+    <string name="scan_prompt">Point the camera at the code on your computer</string>
+    <string name="bad_code">That is not a Pol pairing code.</string>
+    <string name="camera_needed">Pol needs the camera to scan the code. Allow it and tap Scan code again.</string>
+    <string name="scan_failed">The camera could not be opened.</string>
+    <string name="crash_title">Pol stopped unexpectedly last time</string>
+    <string name="crash_hint">Copy the details and send them so it can be fixed.</string>
+    <string name="crash_copy">Copy details</string>
+    <string name="crash_copied">Copied</string>
+    <string name="crash_dismiss">Dismiss</string>
+
+    <string name="confirm_pair_title">Pair with computer?</string>
+    <string name="confirm_pair_msg">Allow \"%1$s\" (%2$s) to access your phone\'s mirrored messages and notifications? Only confirm if you opened Pol on this computer yourself.</string>
+    <string name="confirm_pair_yes">Pair</string>
+    <string name="confirm_unpair_msg">Forget \"%1$s\"? You will need to scan the QR code again to reconnect.</string>
+    <string name="unpair">Unpair from this computer</string>
+    <string name="unpair_short">Unpair</string>
+
+    <string name="action_send_clip">Send clipboard</string>
+    <string name="action_send_file">Send file</string>
+    <string name="action_reconnect">Reconnect now</string>
+    <string name="tile_clip_label">Send to PC</string>
+    <string name="share_label">Send to PC (Pol)</string>
+    <string name="share_not_connected">Not connected to PC</string>
+    <string name="share_sending_one">Sending file to PC…</string>
+    <string name="share_sending_many">Sending %1$d files to PC…</string>
+    <string name="file_saved_title">Saved from PC</string>
+    <string name="clip_sent">Clipboard sent to PC</string>
+    <string name="clip_received">Clipboard updated from PC</string>
+    <string name="clip_empty">Clipboard is empty</string>
+
+    <string name="section_access">What your computer may see</string>
+    <string name="section_options">Connection &amp; privacy</string>
+    <string name="section_computers">Paired computers</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="allow">Allow</string>
+    <string name="edit">Edit</string>
+    <string name="switch_pc">Use</string>
+    <string name="add_computer">Add another computer</string>
+    <string name="connected_badge">Connected now</string>
+    <string name="active_badge">Active (searching…)</string>
+
+    <string name="perm_sms">Text messages</string>
+    <string name="perm_sms_hint">Read, receive and send SMS from the computer</string>
+    <string name="perm_contacts">Contacts</string>
+    <string name="perm_contacts_hint">Show names and autocomplete in New message</string>
+    <string name="perm_calls">Calls</string>
+    <string name="perm_calls_hint">Show caller, call history and decline from PC</string>
+    <string name="perm_photos">Recent photos</string>
+    <string name="perm_photos_hint">Browse recent photos and screenshots from PC</string>
+    <string name="perm_notif">App notifications &amp; media</string>
+    <string name="perm_notif_hint">Mirror notifications, reply and control phone media</string>
+    <string name="perm_control">Remote touch &amp; keyboard control</string>
+    <string name="perm_control_hint">Tap, swipe, navigate and type on your phone from the PC mirror</string>
+    <string name="accessibility_label">Pol Remote Control</string>
+    <string name="accessibility_desc">Lets your paired Pol PC tap, swipe, navigate (Back/Home/Recents) and type on your phone over your encrypted local Wi-Fi link. Zero cloud.</string>
+    <string name="perm_battery">Run in the background</string>
+    <string name="perm_battery_hint">Stay connected while the screen is off</string>
+    <string name="perm_status">Status notification</string>
+    <string name="perm_status_hint">Quiet shade bar with quick Send clipboard button</string>
+    <string name="restricted_hint">If Android says this setting is restricted: open App info, tap the three dots at the top right, choose Allow restricted settings, then come back and tap Allow again.</string>
+    <string name="app_info">Open App info</string>
+
+    <string name="opt_privacy">Privacy pause</string>
+    <string name="opt_privacy_hint">Temporarily stop forwarding SMS, calls and notifications</string>
+    <string name="opt_vpn">VPN / Remote network mode</string>
+    <string name="opt_vpn_hint">Allow connecting over Tailscale, WireGuard or cellular</string>
+    <string name="manual_host_title">Manual PC address</string>
+    <string name="manual_host_hint">Optional static IP or Tailscale/WireGuard address of your PC (leave empty for automatic Wi-Fi).</string>
+    <string name="manual_host_none">Automatic (local Wi-Fi / USB)</string>
+</resources>

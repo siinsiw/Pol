@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#0D0E11</color>
+    <color name="tray">#14161B</color>
+    <color name="pill_top">#282C35</color>
+    <color name="pill_bot">#121419</color>
+    <color name="rim">#40FFFFFF</color>
+    <color name="ink">#F5F7FA</color>
+    <color name="ink2">#B0B7C4</color>
+    <color name="ink3">#717A8A</color>
+    <color name="line">#1EFFFFFF</color>
+    <color name="signal">#E61C1C</color>
+    <color name="signal_top">#FF6458</color>
+    <color name="cobalt">#246EF6</color>
+    <color name="cobalt_top">#7AB8FF</color>
+    <color name="amber">#E0780A</color>
+    <color name="ok">#2ED573</color>
+    <color name="ok_soft">#2E2ED573</color>
+</resources>

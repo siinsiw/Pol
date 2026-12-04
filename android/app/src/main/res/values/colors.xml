@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#E8ECF1</color>
+    <color name="tray">#D9DFE7</color>
+    <color name="pill_top">#FAFCFF</color>
+    <color name="pill_bot">#E7ECF3</color>
+    <color name="rim">#260F172A</color>
+    <color name="ink">#12151A</color>
+    <color name="ink2">#4A515D</color>
+    <color name="ink3">#7A8290</color>
+    <color name="line">#180F172A</color>
+    <color name="signal">#EE2A24</color>
+    <color name="signal_top">#FF6E66</color>
+    <color name="cobalt">#2E7BFF</color>
+    <color name="cobalt_top">#8AC0FF</color>
+    <color name="amber">#F58E12</color>
+    <color name="ok">#20BC62</color>
+    <color name="ok_soft">#2620BC62</color>
+    <color name="icon_bg">#E4572E</color>
+</resources>

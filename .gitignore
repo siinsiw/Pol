@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+pc/build/
+pc/dist/
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore

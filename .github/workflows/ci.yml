@@ -1,0 +1,47 @@
+name: Pol CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  pc-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r pc/requirements.txt
+      - run: python pc/tests/test_link.py
+
+  android-and-interop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install cryptography
+      - name: Run live Python <-> Kotlin Wire v2 Interop Test
+        shell: bash
+        run: |
+          export POL_TEST_PSK=$(python3 -c "import os,base64; print(base64.b64encode(os.urandom(32)).decode())")
+          export POL_TEST_PC_PORT=49101
+          export POL_TEST_PHONE_PORT=49102
+          python3 pc/tests/interop_peer.py &
+          PY_PID=$!
+          sleep 1
+          (cd android && chmod +x gradlew && ./gradlew testDebugUnitTest --tests app.pol.WireInteropTest)
+          wait $PY_PID
+      - name: Build Android Release APK (R8 minified)
+        run: cd android && ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pol-Android-APK
+          path: android/app/build/outputs/apk/release/*.apk

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo #3: Frosted Ceramic Liquid Glass 'P.' monogram with luminous cobalt glass orb. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M37.1,71.55 V36.45 H54.65 A12.675,12.675 0 0 1 54.65,61.8 H45.55"
+        android:strokeColor="#151820"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="8.125" />
+    <path android:pathData="M70.25,67.65 m-6.24,0 a6.24,6.24 0 1 0 12.48,0 a6.24,6.24 0 1 0 -12.48,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="68.3"
+                android:centerY="65.2"
+                android:gradientRadius="9.2"
+                android:type="radial">
+                <item android:color="#FFA8D4FF" android:offset="0.0" />
+                <item android:color="#FF2D7DFF" android:offset="0.5" />
+                <item android:color="#FF0E44B8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
